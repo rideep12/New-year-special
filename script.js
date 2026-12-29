@@ -14,9 +14,9 @@ for (let i = 0; i < 18; i++) {
 // Surprises (Bengali + English romantic promises)
 const surprises = [
   "Promise #1: An evening walk by the Ganga, endless adda, and holding your hand through every quiet moment. 🌅",
-  "Promise #2: Unlimited phuchka, mishti doi, and cha dates—whenever you say the word! ☕",
+  "Promise #2: Unlimited phuchka, Momos ,Chocolates, and my handmade Coffee dates—whenever you say the word! ☕",
   "Promise #3: No more disappearing one-time photos… one day we'll fill an entire album with our happiest smiles. 📸",
-  "Promise #4: Just like Radha & Krishna's eternal love, I promise to always respect you, care for you, and stand by you. 🦚"
+  "Promise #4: Just like Radha & Krishna's eternal love, Just like Mahadev & Mata Parvati I promise to always respect you, care for you, and stand by you. 🦚"
 ];
 
 function revealSurprise(index, btn) {
@@ -134,3 +134,61 @@ function drawRadhaKrishna() {
 
 // Draw heart on initial load
 drawHeart();
+// Built-in Happy New Year 2027 Fireworks Animation
+const fwCanvas = document.getElementById('fireworksCanvas');
+const fwCtx = fwCanvas.getContext('2d');
+let particles = [];
+
+const fwColors = ['#ff4d79', '#f7c96d', '#4db8ff', '#ff99c8', '#ffffff', '#00f5d4'];
+
+function createFirework(x, y) {
+  const count = 42;
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count;
+    const speed = 1.5 + Math.random() * 3.8;
+    particles.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      alpha: 1,
+      decay: 0.014 + Math.random() * 0.015,
+      color: fwColors[Math.floor(Math.random() * fwColors.length)],
+      size: 2 + Math.random() * 2.5
+    });
+  }
+}
+
+function launchBurst() {
+  const x = 80 + Math.random() * (fwCanvas.width - 160);
+  const y = 50 + Math.random() * (fwCanvas.height - 140);
+  createFirework(x, y);
+}
+
+function animateFireworks() {
+  fwCtx.fillStyle = 'rgba(10, 4, 16, 0.22)';
+  fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+  particles = particles.filter((p) => p.alpha > 0);
+  for (const p of particles) {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.04; // gentle gravity
+    p.alpha -= p.decay;
+
+    fwCtx.save();
+    fwCtx.globalAlpha = Math.max(p.alpha, 0);
+    fwCtx.fillStyle = p.color;
+    fwCtx.beginPath();
+    fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    fwCtx.fill();
+    fwCtx.restore();
+  }
+
+  requestAnimationFrame(animateFireworks);
+}
+
+// Start automatic fireworks + celebratory loop
+launchBurst();
+setInterval(launchBurst, 1400);
+animateFireworks();
