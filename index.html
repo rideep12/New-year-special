@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For My One &amp; Only ❤️</title>
+  <title>Happy New Year 2027 &amp; For My One &amp; Only ❤️</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Hind+Siliguri:wght@400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
@@ -11,13 +11,37 @@
 <body>
   <div class="petals" id="petals"></div>
 
-  <!-- Intro / Hero -->
+  <!-- 31st December Intro / Hero -->
   <header class="hero">
-    <p class="eyebrow">A Little World Just For You</p>
-    <h1>For The Most Special Person<br />In My Life</h1>
-    <p class="bengali-sub">তুমি আমার মনের মানুষ, আমার সবথেকে প্রিয় হাসি।</p>
-    <a href="#letter" class="btn primary-btn">Open My Heart ✨</a>
+    <p class="eyebrow">31st December 2026 • Welcome 2027</p>
+    <h1>Happy New Year<br />To My Favorite Person</h1>
+    <p class="bengali-sub">নতুন বছরের শুরুটা হোক তোমার হাত ধরে — তুমি আমার সবথেকে প্রিয় হাসি।</p>
+    <a href="#newyear" class="btn primary-btn">Open Your New Year Surprise ✨</a>
   </header>
+
+  <!-- Built-in Happy New Year 2027 Fireworks Animation -->
+  <section id="newyear" class="card reveal newyear-box">
+    <canvas id="fireworksCanvas" width="600" height="320"></canvas>
+    <div class="newyear-overlay">
+      <p class="ny-small">Bye Bye 2026 ✨</p>
+      <h2 class="ny-title">Happy New Year 2027</h2>
+      <p class="bengali-sub">শুভ নববর্ষ ২০২৭ — নতুন বছরটা হোক আমাদের!</p>
+      <button class="btn primary-btn" onclick="launchBurst()">Launch More Fireworks 🎆</button>
+    </div>
+  </section>
+
+<!-- Dedicated New Year Video For Her -->
+  <section id="newyear-video" class="card reveal ny-video-card">
+    <h2>A New Year Wish For You ✨</h2>
+    <p class="hint">Before we read the letter, hit play on this little New Year video made just for you.</p>
+    <div class="video-frame ny-video-frame">
+      <video controls playsinline preload="metadata">
+        <source src="video_1.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <span class="caption">Happy New Year 2027, Darling 🎆❤️</span>
+    </div>
+  </section>
 
   <!-- Proposal Letter -->
   <section id="letter" class="card reveal">
@@ -41,8 +65,14 @@
     </p>
     <p class="bengali-quote">
       "তোমার ওই নয়নের সাগরে ডুবতে চাই,
+    </p>  
+    <p class="bengali-quote">  
       যেনো কোনোভাবেই ফেরার ঠিকানা না পাই
+    </p>
+    <p class="bengali-quote">  
       যেথায় নিয়ে যাবে আমাকে সেই স্রোতে,
+    </p> 
+    <p class="bengali-quote">   
       ভেসে যাবো বার বার শুধু তোমারই হতে।।"
     </p>
     <p class="letter-text">
@@ -51,21 +81,36 @@
     </p>
   </section>
 
-  <!-- Her Photo & Video -->
+  <!-- Her Photos & Videos Gallery -->
   <section id="memories" class="card reveal">
-    <h2>My Favorite Glimpse Of You</h2>
-    <p class="hint">Since your one-time photos disappear too fast, I’ll cherish this moment right here.</p>
+    <h2>My Favorite Glimpses Of You</h2>
+    <p class="hint">Since your one-time photos disappear too fast, I’ll cherish these moments right here.</p>
     <div class="media-grid">
       <div class="photo-frame">
-        <img src="photo.jpeg" alt="My favorite photo of you" />
+        <img src="photo1.jpeg" alt="My favorite photo of you" />
         <span class="caption">Always glowing ❤️</span>
       </div>
-      <div class="video-frame">
+      <div class="photo-frame photo2-box">
+        <img src="photo2.jpeg" alt="Your beautiful eyes" />
+        <span class="caption">Those eyes Makes me mad ✨</span>
+      </div>
+      <div class="photo-frame photo3-box">
+        <img src="photo3.jpeg" alt="Your sweet smile" />
+        <span class="caption">My Love 🌹</span>
+      </div>
+      <div class="video-frame video1-box">
         <video controls playsinline preload="metadata">
-          <source src="video.mp4" type="video/mp4" />
+          <source src="video1.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
-        <span class="caption">A special video just for you 🎥</span>
+        <span class="caption">Special Moment #1 🎥</span>
+      </div>
+      <div class="video-frame full-span video2-box">
+        <video controls playsinline preload="metadata">
+          <source src="video2.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <span class="caption">Special Moment #2 💖</span>
       </div>
     </div>
   </section>
@@ -86,7 +131,7 @@
   <!-- Beautiful Bengali Surprises -->
   <section id="surprises" class="card reveal">
     <h2>Little Surprises For You</h2>
-    <p class="hint">Tap each envelope to open a promise.</p>
+    <p class="hint">Tap each envelope to open a New Year promise.</p>
     <div class="surprise-grid">
       <button class="envelope" onclick="revealSurprise(0, this)">🎁 Surprise 1</button>
       <button class="envelope" onclick="revealSurprise(1, this)">🌹 Surprise 2</button>
@@ -98,7 +143,7 @@
 
   <!-- The Big Question -->
   <section id="proposal" class="card reveal proposal-card">
-    <h2>One Last Question...</h2>
+    <h2>One Last Question Before 2027...</h2>
     <p class="bengali-quote">তুমি কি আমার হবে?</p>
     <p class="question">Will you be my Girlfriend &amp; Life Partner?</p>
     <div class="btn-row proposal-btns">
@@ -107,13 +152,13 @@
     </div>
     <div id="yesMessage" class="yes-message hidden">
       <h3>You just made me the happiest person alive! 🎉💖</h3>
-      <p>আমার পৃথিবীটা আজ পূর্ণ হলো।</p>
-      <p>Can’t wait to take you out for phuchka, mishti doi, and a thousand more memories together.</p>
+      <p>আমার পৃথিবীটা আজ পূর্ণ হলো। শুভ নববর্ষ ২০২৭!</p>
+      <p>Can’t wait to start 2027 with phuchka, mishti doi, and a thousand more memories together.</p>
     </div>
   </section>
 
   <footer>
-    Made with all my heart, just for you ❤️
+    Happy New Year 2027 • Made with all my heart, just for you ❤️
   </footer>
 
   <script src="script.js"></script>
